@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>میِ کاری — کلاس اول</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 25%, #a1c4fd 50%, #c2e9fb 75%, #fbc2eb 100%);
+    background-size: 300% 300%;
+    animation: bgShift 12s ease infinite;
+    padding: 20px;
+    overflow: hidden;
+  }
+
+  @keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .title {
+    font-size: clamp(1.1rem, 4vw, 1.6rem);
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.25), 0 0 20px rgba(255,255,255,0.4);
+    margin-bottom: 4vh;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+
+  .title span {
+    display: inline-block;
+    background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 1.3em;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+  }
+
+  /* ─── Machine ─── */
+  .machine {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 3vw, 24px);
+    background: rgba(255,255,255,0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 3px solid rgba(255,255,255,0.7);
+    border-radius: 30px;
+    padding: clamp(16px, 4vw, 32px) clamp(18px, 5vw, 40px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.8);
+    position: relative;
+  }
+
+  /* Decorative dots */
+  .machine::before,
+  .machine::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0.6;
+  }
+  .machine::before { top: 10px; right: 14px; }
+  .machine::after  { bottom: 10px; left: 14px; }
+
+  /* ─── "می" Button ─── */
+  .mi-btn {
+    width: clamp(80px, 22vw, 120px);
+    height: clamp(80px, 22vw, 120px);
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: clamp(1.8rem, 6vw, 2.8rem);
+    font-weight: 900;
+    color: #fff;
+    background: linear-gradient(145deg, #ff6b6b, #ee5a24);
+    box-shadow:
+      0 8px 0 #c0392b,
+      0 12px 24px rgba(238,90,36,0.5),
+      inset 0 2px 0 rgba(255,255,255,0.4);
+    transition: transform 0.1s, box-shadow 0.1s;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+    padding-bottom: 4px;
+  }
+
+  .mi-btn:active,
+  .mi-btn.pressed {
+    transform: translateY(6px);
+    box-shadow:
+      0 2px 0 #c0392b,
+      0 4px 12px rgba(238,90,36,0.4),
+      inset 0 2px 0 rgba(255,255,255,0.3);
+  }
+
+  /* Ring glow around button */
+  .mi-btn::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.5);
+    animation: pulseRing 2s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes pulseRing {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.08); opacity: 0.9; }
+  }
+
+  /* ─── Reel / Spinner ─── */
+  .reel-window {
+    width: clamp(110px, 32vw, 180px);
+    height: clamp(80px, 22vw, 120px);
+    border-radius: 20px;
+    background: linear-gradient(180deg, #ffffff 0%, #f0f4ff 50%, #ffffff 100%);
+    border: 4px solid #fff;
+    box-shadow:
+      inset 0 4px 12px rgba(0,0,0,0.08),
+      0 6px 20px rgba(0,0,0,0.12);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Gradient fade top & bottom for reel effect */
+  .reel-window::before,
+  .reel-window::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    height: 30%;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .reel-window::before {
+    top: 0;
+    background: linear-gradient(to bottom, rgba(240,244,255,0.9), transparent);
+  }
+  .reel-window::after {
+    bottom: 0;
+    background: linear-gradient(to top, rgba(240,244,255,0.9), transparent);
+  }
+
+  .reel-text {
+    font-size: clamp(1.5rem, 5.5vw, 2.4rem);
+    font-weight: 900;
+    color: #2d3436;
+    text-align: center;
+    line-height: 1.2;
+    padding: 0 6px;
+    white-space: nowrap;
+    transition: none;
+  }
+
+  .reel-text.spinning {
+    animation: none;
+  }
+
+  /* Spin animation — each step */
+  .reel-text.rolling {
+    animation: rollBlur 0.08s linear infinite;
+  }
+
+  @keyframes rollBlur {
+    0%   { transform: translateY(-40%) scale(0.95); opacity: 0.4; filter: blur(1px); }
+    50%  { transform: translateY(0) scale(1); opacity: 1; filter: blur(0); }
+    100% { transform: translateY(40%) scale(0.95); opacity: 0.4; filter: blur(1px); }
+  }
+
+  /* Land pop */
+  .reel-text.landed {
+    animation: landPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes landPop {
+    0%   { transform: scale(0.5) translateY(-20px); opacity: 0; }
+    60%  { transform: scale(1.15) translateY(2px); opacity: 1; }
+    100% { transform: scale(1) translateY(0); }
+  }
+
+  /* Sparkle overlay on landing */
+  .sparkle {
+    position: absolute;
+    font-size: 1.4rem;
+    pointer-events: none;
+    z-index: 3;
+    animation: sparkleFly 0.7s ease-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes sparkleFly {
+    0%   { opacity: 1; transform: translate(0,0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); }
+  }
+
+  /* ─── Read-aloud helper ─── */
+  .hint {
+    margin-top: 4vh;
+    font-size: clamp(0.85rem, 3vw, 1.1rem);
+    color: rgba(255,255,255,0.95);
+    text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    text-align: center;
+    font-weight: 700;
+    background: rgba(0,0,0,0.12);
+    padding: 8px 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  /* Full phrase display below machine */
+  .full-phrase {
+    margin-top: 3vh;
+    font-size: clamp(1.6rem, 6vw, 2.6rem);
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.25), 0 0 30px rgba(255,255,255,0.3);
+    min-height: 1.5em;
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    direction: rtl;
+  }
+
+  .full-phrase .mi-part {
+    color: #ffecd2;
+    text-shadow: 0 0 20px rgba(255,200,100,0.6);
+  }
+
+  .full-phrase .verb-part {
+    color: #e0f7fa;
+    text-shadow: 0 0 20px rgba(100,255,255,0.5);
+  }
+
+  .full-phrase .arrow {
+    font-size: 0.8em;
+    opacity: 0.6;
+  }
+
+  /* Small screens */
+  @media (max-height: 600px) {
+    .title { margin-bottom: 2vh; }
+    .hint { margin-top: 2vh; }
+    .full-phrase { margin-top: 1.5vh; }
+  }
+
+  /* Confetti burst container */
+  .confetti-piece {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 999;
+    animation: confettiFall 0.9s ease-out forwards;
+  }
+
+  @keyframes confettiFall {
+    0%   { opacity: 1; transform: translate(0,0) rotate(0deg) scale(1); }
+    100% { opacity: 0; transform: translate(var(--cx), var(--cy)) rotate(var(--cr)) scale(0.3); }
+  }
+</style>
+</head>
+<body>
+
+  <div class="title">🎡 چرخندهٔ <span>میِ کاری</span> 🎡</div>
+
+  <div class="machine">
+    <button class="mi-btn" id="miBtn" aria-label="می">می</button>
+
+    <div class="reel-window">
+      <div class="reel-text" id="reelText">—</div>
+    </div>
+  </div>
+
+  <div class="full-phrase" id="fullPhrase">
+    <span class="mi-part">می</span>
+ 
+    <span class="verb-part">…</span>
+  </div>
+
+  <div class="hint">👆 روی «می» ضربه بزن تا فعل بچرخد!</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ── Verb list (with exact diacritics) ──
+  const VERBS = [
+    'دانَم', 'دانی', 'دانَد',
+    'آمَد',
+    'بَندَد', 'بَندَم', 'بَندی',
+    'بَست', 'بَستَم', 'بَستی',
+    'بینَد', 'بینَم', 'بینی',
+    'دیدَم', 'دیدی', 'دید',
+    'آمَدَم', 'آمَدی',
+    'بوسَد', 'بوسید', 'بوسی', 'بوسَم', 'بوسیدی', 'بوسیدَم',
+    'تَرسَم', 'تَرسیدَم', 'تَرسی', 'تَرسیدی', 'تَرسید', 'تَرسَد',
+    'بارید', 'بارَد',
+    'تابَد', 'تابید',
+    'ایستَد', 'ایستاد', 'ایستَم', 'ایستی', 'ایستادَم', 'ایستادی',
+    'بَرَم', 'بَری', 'بَرَد'
+  ];
+
+  const miBtn = document.getElementById('miBtn');
+  const reelText = document.getElementById('reelText');
+  const fullPhrase = document.getElementById('fullPhrase');
+
+  let isSpinning = false;
+  let lastIndex = -1;
+
+  // ── Helpers ──
+  function randomItem(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function pickDifferentIndex() {
+    if (VERBS.length <= 1) return 0;
+    let idx;
+    do {
+      idx = Math.floor(Math.random() * VERBS.length);
+    } while (idx === lastIndex);
+    return idx;
+  }
+
+  // ── Confetti burst ──
+  function burstConfetti(x, y) {
+    const colors = ['#ff6b6b','#feca57','#48dbfb','#ff9ff3','#54a0ff','#5f27cd','#01a3a4','#f368e0'];
+    const count = 18;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'confetti-piece';
+      p.style.left = x + 'px';
+      p.style.top = y + 'px';
+      p.style.background = randomItem(colors);
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 60 + Math.random() * 120;
+      p.style.setProperty('--cx', Math.cos(angle) * dist + 'px');
+      p.style.setProperty('--cy', Math.sin(angle) * dist + 'px');
+      p.style.setProperty('--cr', (Math.random() * 720 - 360) + 'deg');
+      p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 950);
+    }
+  }
+
+  // ── Sparkles inside reel ──
+  function spawnSparkles(container) {
+    const icons = ['✨','⭐','💫','🌟'];
+    for (let i = 0; i < 5; i++) {
+      const s = document.createElement('span');
+      s.className = 'sparkle';
+      s.textContent = randomItem(icons);
+      s.style.left = (20 + Math.random() * 60) + '%';
+      s.style.top = (20 + Math.random() * 60) + '%';
+      s.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+      s.style.setProperty('--dy', (Math.random() * -80 - 20) + 'px');
+      s.style.animationDelay = (i * 0.05) + 's';
+      container.appendChild(s);
+      setTimeout(() => s.remove(), 800);
+    }
+  }
+
+  // ── Update full phrase display ──
+  function updateFullPhrase(verb) {
+    fullPhrase.innerHTML =
+      '<span class="mi-part">می</span>' +
+    
+      '<span class="verb-part">' + verb + '</span>';
+  }
+
+  // ── Main spin ──
+  function spin() {
+    if (isSpinning) return;
+    isSpinning = true;
+
+    miBtn.classList.add('pressed');
+    setTimeout(() => miBtn.classList.remove('pressed'), 150);
+
+    // Determine result
+    const targetIdx = pickDifferentIndex();
+    lastIndex = targetIdx;
+    const resultVerb = VERBS[targetIdx];
+
+    // Spin parameters
+    const totalDuration = 1600 + Math.random() * 600; // ms
+    const startTime = performance.now();
+    let lastSwap = 0;
+    let swapInterval = 50; // ms — starts fast
+
+    // Clear previous state
+    reelText.classList.remove('landed');
+    fullPhrase.querySelector('.verb-part').textContent = '…';
+    fullPhrase.querySelector('.verb-part').style.opacity = '0.4';
+
+    function animate(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / totalDuration, 1);
+
+      // Ease-out: interval grows as we approach the end
+      const eased = 1 - Math.pow(1 - progress, 3); // cubic ease-out
+      swapInterval = 40 + eased * 260;
+
+      if (elapsed - lastSwap >= swapInterval) {
+        lastSwap = elapsed;
+        // Show random verb during spin (but not the final one until end)
+        const tempVerb = VERBS[Math.floor(Math.random() * VERBS.length)];
+        reelText.textContent = tempVerb;
+        reelText.style.transform = 'translateY(' + (Math.random() * 6 - 3) + 'px) scale(' + (0.95 + Math.random() * 0.1) + ')';
+        reelText.style.opacity = 0.6 + Math.random() * 0.4;
+      }
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        // ── Land ──
+        reelText.textContent = resultVerb;
+        reelText.style.transform = '';
+        reelText.style.opacity = '1';
+        reelText.classList.add('landed');
+
+        // Update full phrase
+        updateFullPhrase(resultVerb);
+        const vp = fullPhrase.querySelector('.verb-part');
+        vp.style.opacity = '1';
+        vp.style.transition = 'opacity 0.3s';
+
+        // Sparkles inside reel
+        spawnSparkles(reelText.parentElement);
+
+        // Confetti burst from reel center
+        const rect = reelText.parentElement.getBoundingClientRect();
+        burstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+        // Haptic feedback (if supported)
+        if (navigator.vibrate) {
+          navigator.vibrate([30, 40, 60]);
+        }
+
+        isSpinning = false;
+      }
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  // ── Event listeners ──
+  miBtn.addEventListener('click', spin);
+
+  // Prevent double-tap zoom on mobile
+  miBtn.addEventListener('touchstart', function(e) {
+    e.preventDefault();
+    spin();
+  }, { passive: false });
+
+  // Keyboard support
+  document.addEventListener('keydown', function(e) {
+    if (e.code === 'Space' || e.code === 'Enter') {
+      e.preventDefault();
+      spin();
+    }
+  });
+
+  // ── Initial state ──
+  reelText.textContent = '…';
+  fullPhrase.querySelector('.verb-part').textContent = '…';
+
+})();
+</script>
+</body>
+</html>
